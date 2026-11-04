@@ -260,6 +260,28 @@ install_external_nordic_theme() (
     info "Nordic theme installed successfully"
 )
 
+install_external_parley() (
+    local version="$EXTERNAL_VERSION_PARLEY"
+    local install_url="https://meetparley.app/install.sh"
+    local bin_dir="${PARLEY_BIN_DIR:-$HOME/.local/bin}"
+
+    if [[ -x "$bin_dir/parley" ]]; then
+        info "Parley is already installed"
+        return 0
+    fi
+
+    info "Installing Parley meeting notes $version"
+
+    local tmp_dir
+    tmp_dir="$(mktemp -d)" || return 1
+    trap 'rm -rf "$tmp_dir"' EXIT
+
+    local installer_path="$tmp_dir/install.sh"
+
+    run_cmd curl -fsSL --output "$installer_path" "$install_url" || return 1
+    run_cmd env PARLEY_VERSION="$version" sh "$installer_path"
+)
+
 install_external_zen_browser() {
     install_flathub_package app.zen_browser.zen
 }
