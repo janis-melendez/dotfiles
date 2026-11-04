@@ -61,6 +61,7 @@ DESKTOP_PACKAGES=(
     # General desktop
     1password
     flatpak
+    fuse3
     ghostty
     gtk3
     google-chrome-stable
@@ -184,6 +185,7 @@ EXTERNAL_DESKTOP=(
     autotiling
     brave
     dejadup
+    parley
     proton_mail
     proton_pass
     zen_browser

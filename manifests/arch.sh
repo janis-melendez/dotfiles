@@ -60,6 +60,7 @@ HEADLESS_PACKAGES=(
 DESKTOP_PACKAGES=(
     # General desktop
     flatpak
+    fuse3
     ghostty
     gtk3
     weechat
@@ -168,6 +169,7 @@ EXTERNAL_DESKTOP=(
     autotiling
     brave
     dejadup
+    parley
 
     # Fonts:
     dejavu_font
