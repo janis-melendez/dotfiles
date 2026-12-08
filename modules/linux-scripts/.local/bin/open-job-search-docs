@@ -40,7 +40,7 @@ while getopts ":rRh" opt; do
         R) MODE=resumes ;;
         h) usage; exit 0 ;;
         \?)
-            printf 'invalid option: -%s\n' "$OPTARG" >&2
+            printf 'Invalid option: -%s\n' "$OPTARG" >&2
             usage >&2
             exit 1
             ;;
