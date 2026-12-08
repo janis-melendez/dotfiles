@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+
+# Document filtering modes:
+#   default: Open all documents except resumes.
+#   all (-r): Open documents including resumes.
+#   resumes (-R): Open only resumes.
+# References and lock files are excluded in all modes.
+MODE=default
+
+DOC_LOCATIONS=(
+    ~/Documents/resumes
+    ~/Documents/job-search
+)
+
+FILTERS=(
+    ! -name "*~.lock*" \
+    ! -name "*references*" \
+)
+
+usage() {
+    cat <<EOF
+Usage: ${0##*/} [OPTIONS]
+
+Open job search and interview preparation documents.
+
+Options:
+  -r    Open all documents, including resumes.
+  -R    Open only resumes.
+  -h    Display this help message.
+
+By default, resumes are excluded.
+References and lock files are always excluded.
+EOF
+}
+
+# Parse Arguments
+while getopts ":rRh" opt; do
+    case $opt in
+        r) MODE=all ;;
+        R) MODE=resumes ;;
+        h) usage; exit 0 ;;
+        \?)
+            printf 'invalid option: -%s\n' "$OPTARG" >&2
+            usage >&2
+            exit 1
+            ;;
+    esac
+done
+
+# Apply additional document filters based on the selected mode.
+case "$MODE" in
+    default)
+        # by default, exclude resumes
+        FILTERS+=(! -name "*resume*" )
+        ;;
+    resumes)
+        # filter for resumes only
+        FILTERS+=(-name "*resume*")
+        ;;
+    all)
+        # No additional filters. Include all files.
+        ;;
+esac
+
+# find ".odt" or ".ods" files and open with libreoffice
+find "${DOC_LOCATIONS[@]}" -type f \
+    \( -name "*.odt" -o -name "*.ods" \) \
+    "${FILTERS[@]}" \
+    -exec libreoffice "{}" + & disown
